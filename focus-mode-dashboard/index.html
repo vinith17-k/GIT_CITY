@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Mode Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Permanent+Marker&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="paper-texture"></div>
+    <div class="grid-lines"></div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-left">FOCUS DASHBOARD</div>
+            <h1 class="main-title">FOCUS MODE</h1>
+            <div class="header-right" id="currentYear"></div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard">
+            <!-- Focus Timer Card -->
+            <section class="card timer-card">
+                <h2 class="card-title">Focus Timer</h2>
+                <div class="timer-display">
+                    <svg class="timer-ring" viewBox="0 0 200 200">
+                        <circle class="timer-ring-bg" cx="100" cy="100" r="90"/>
+                        <circle class="timer-ring-progress" cx="100" cy="100" r="90" id="timerProgress"/>
+                    </svg>
+                    <div class="timer-time" id="timerDisplay">25:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="startBtn">Start</button>
+                    <button class="btn btn-secondary" id="pauseBtn">Pause</button>
+                    <button class="btn btn-outline" id="resetBtn">Reset</button>
+                </div>
+                <div class="session-counter">
+                    <span>Sessions Today: </span>
+                    <span id="sessionCount">0</span>
+                </div>
+            </section>
+
+            <!-- Radar Chart - Productivity Profile -->
+            <section class="card radar-card">
+                <h2 class="card-title">Productivity Profile</h2>
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Weekly Focus Time Graph -->
+            <section class="card weekly-card">
+                <h2 class="card-title">Weekly Focus Time</h2>
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Hexagon Stats Grid -->
+            <section class="card hexagon-card">
+                <h2 class="card-title">Quick Stats</h2>
+                <div class="hexagon-grid">
+                    <div class="hexagon">
+                        <div class="hexagon-inner">
+                            <span class="hexagon-value" id="focusSessions">0</span>
+                            <span class="hexagon-label">Sessions</span>
+                        </div>
+                    </div>
+                    <div class="hexagon">
+                        <div class="hexagon-inner">
+                            <span class="hexagon-value" id="focusTimeToday">0</span>
+                            <span class="hexagon-label">Minutes Today</span>
+                        </div>
+                    </div>
+                    <div class="hexagon">
+                        <div class="hexagon-inner">
+                            <span class="hexagon-value" id="tasksCompleted">0</span>
+                            <span class="hexagon-label">Tasks Done</span>
+                        </div>
+                    </div>
+                    <div class="hexagon">
+                        <div class="hexagon-inner">
+                            <span class="hexagon-value" id="productivityScore">0</span>
+                            <span class="hexagon-label">Score</span>
+                        </div>
+                    </div>
+                    <div class="hexagon">
+                        <div class="hexagon-inner">
+                            <span class="hexagon-value" id="weeklyStreak">0</span>
+                            <span class="hexagon-label">Day Streak</span>
+                        </div>
+                    </div>
+                    <div class="hexagon">
+                        <div class="hexagon-inner">
+                            <span class="hexagon-value" id="breakTime">0</span>
+                            <span class="hexagon-label">Break Mins</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Manager Panel -->
+            <section class="card tasks-card">
+                <h2 class="card-title">Task Manager</h2>
+                <div class="task-input-group">
+                    <input type="text" id="taskInput" class="task-input" placeholder="Add a new task...">
+                    <button class="btn btn-primary" id="addTaskBtn">Add</button>
+                </div>
+                <ul class="task-list" id="taskList"></ul>
+            </section>
+
+            <!-- Productivity Score Card -->
+            <section class="card score-card">
+                <h2 class="card-title">Productivity Score</h2>
+                <div class="score-display">
+                    <span class="score-value" id="mainScore">0</span>
+                    <span class="score-formula">(Tasks × 10) + (Sessions × 15)</span>
+                </div>
+            </section>
+
+            <!-- Focus Streak Counter -->
+            <section class="card streak-card">
+                <h2 class="card-title">Focus Streak</h2>
+                <div class="streak-display">
+                    <span class="streak-flame">🔥</span>
+                    <span class="streak-value" id="streakCount">0</span>
+                    <span class="streak-label">consecutive days</span>
+                </div>
+            </section>
+
+            <!-- Ambient Sound Player -->
+            <section class="card sound-card">
+                <h2 class="card-title">Ambient Focus</h2>
+                <div class="sound-controls">
+                    <button class="btn btn-sound" id="soundBtn">
+                        <span class="sound-icon" id="soundIcon">▶</span>
+                        <span id="soundLabel">Play Rain</span>
+                    </button>
+                    <select id="soundSelect" class="sound-select">
+                        <option value="rain">Rain Sounds</option>
+                        <option value="lofi">Lo-Fi Beats</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Session History Log -->
+            <section class="card history-card">
+                <h2 class="card-title">Session History</h2>
+                <div class="history-log" id="historyLog">
+                    <p class="history-empty">No sessions yet. Start focusing!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio elements for ambient sounds -->
+    <audio id="rainSound" loop preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/05/16/audio_58dde9befc.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="lofiSound" loop preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_1ad633bd42.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
